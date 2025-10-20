@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Encomenda de Camisetas</title>
+    <!-- Carrega o Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Tailwind para usar a fonte Inter e cores -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#1e40af', // Blue 700
+                        'secondary-yellow': '#fbbf24', // Amber 400
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Define a fonte Inter como padrão */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        /* Esconde as setas dos inputs de número */
+        input[type='number']::-webkit-inner-spin-button,
+        input[type='number']::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type='number'] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl p-6 md:p-10 border-t-8 border-primary-blue">
+        <!-- Título e Introdução -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-primary-blue mb-2">
+                Pedido de Camisetas da Juventude
+            </h1>
+            <p class="text-gray-600 text-lg">
+                Preencha as quantidades por estilo e tamanho para a sua congregação.
+            </p>
+        </header>
+
+        <!-- Formulário Principal -->
+        <form id="orderForm" class="space-y-8">
+            
+            <!-- 1. Informações da Congregação -->
+            <section class="bg-primary-blue/5 p-6 rounded-lg border border-primary-blue/20">
+                <h2 class="text-xl font-bold text-primary-blue mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h-2M5 21h2M10 10h.01M14 10h.01M7 16h10m-7 4h4"></path></svg>
+                    Informações da Congregação
+                </h2>
+                
+                <div>
+                    <label for="congregationName" class="block text-sm font-medium text-gray-700 mb-1">Nome da Congregação <span class="text-red-500">*</span></label>
+                    <input type="text" id="congregationName" name="congregationName" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-yellow focus:border-secondary-yellow transition duration-150" placeholder="Ex: Congregação Central">
+                </div>
+                
+                <div>
+                    <label for="contactInfo" class="block text-sm font-medium text-gray-700 mb-1">Nome e Contato do Responsável <span class="text-red-500">*</span></label>
+                    <input type="text" id="contactInfo" name="contactInfo" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-yellow focus:border-secondary-yellow transition duration-150" placeholder="Ex: João Silva (99) 99999-9999">
+                </div>
+            </section>
+
+            <!-- 2. Tabela de Pedido - Camiseta Normal -->
+            <section class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    Camiseta Normal (Unissex)
+                </h2>
+                
+                <div id="normalShirts" class="grid grid-cols-3 sm:grid-cols-5 gap-4">
+                    <!-- Tamanhos: P, M, G, GG, XGG -->
+                    <div class="text-center">
+                        <label for="normalP" class="block font-semibold text-gray-700 mb-2">P</label>
+                        <input type="number" id="normalP" name="normalP" min="0" value="0" data-shirt-type="normal" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="normalM" class="block font-semibold text-gray-700 mb-2">M</label>
+                        <input type="number" id="normalM" name="normalM" min="0" value="0" data-shirt-type="normal" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="normalG" class="block font-semibold text-gray-700 mb-2">G</label>
+                        <input type="number" id="normalG" name="normalG" min="0" value="0" data-shirt-type="normal" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="normalGG" class="block font-semibold text-gray-700 mb-2">GG</label>
+                        <input type="number" id="normalGG" name="normalGG" min="0" value="0" data-shirt-type="normal" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="normalXGG" class="block font-semibold text-gray-700 mb-2">XGG</label>
+                        <input type="number" id="normalXGG" name="normalXGG" min="0" value="0" data-shirt-type="normal" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Tabela de Pedido - Camiseta Babylook -->
+            <section class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V9a1 1 0 112 0v1m-4 5h4m-4 3h4m-4 3h4M5 9h14l-1 12H6L5 9z"></path></svg>
+                    Camiseta Babylook (Feminina)
+                </h2>
+                
+                <div id="babylookShirts" class="grid grid-cols-3 sm:grid-cols-5 gap-4">
+                    <!-- Tamanhos: P, M, G, GG, XGG -->
+                    <div class="text-center">
+                        <label for="babylookP" class="block font-semibold text-gray-700 mb-2">P</label>
+                        <input type="number" id="babylookP" name="babylookP" min="0" value="0" data-shirt-type="babylook" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="babylookM" class="block font-semibold text-gray-700 mb-2">M</label>
+                        <input type="number" id="babylookM" name="babylookM" min="0" value="0" data-shirt-type="babylook" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="babylookG" class="block font-semibold text-gray-700 mb-2">G</label>
+                        <input type="number" id="babylookG" name="babylookG" min="0" value="0" data-shirt-type="babylook" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="babylookGG" class="block font-semibold text-gray-700 mb-2">GG</label>
+                        <input type="number" id="babylookGG" name="babylookGG" min="0" value="0" data-shirt-type="babylook" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                    <div class="text-center">
+                        <label for="babylookXGG" class="block font-semibold text-gray-700 mb-2">XGG</label>
+                        <input type="number" id="babylookXGG" name="babylookXGG" min="0" value="0" data-shirt-type="babylook" class="quantity-input w-full p-3 border border-gray-300 rounded-lg text-center font-medium focus:ring-secondary-yellow focus:border-secondary-yellow">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 4. Totalizador e Botão de Envio -->
+            <div class="flex flex-col md:flex-row justify-between items-center bg-primary-blue/10 p-6 rounded-lg border-2 border-primary-blue/50">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-xl font-semibold text-gray-700">Total Geral de Camisetas:</p>
+                    <p id="grandTotalDisplay" class="text-3xl font-extrabold text-primary-blue">0</p>
+                </div>
+                
+                <button type="button" id="submitButton" class="w-full md:w-auto px-8 py-3 bg-secondary-yellow text-primary-blue font-bold rounded-xl shadow-lg hover:bg-yellow-500 transition duration-300 transform hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-secondary-yellow/50">
+                    Gerar Resumo do Pedido
+                </button>
+            </div>
+
+            <!-- Área de Resultado do Resumo -->
+            <div id="summaryArea" class="hidden mt-8">
+                <h2 class="text-2xl font-bold text-green-700 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Resumo Gerado com Sucesso!
+                </h2>
+                <p class="text-gray-600 mb-3">Copie o texto abaixo e envie para o responsável pela encomenda:</p>
+                
+                <textarea id="summaryOutput" rows="15" readonly class="w-full p-4 border-2 border-green-300 bg-green-50 rounded-lg text-gray-800 font-mono text-sm resize-none focus:outline-none"></textarea>
+                
+                <button type="button" id="copyButton" class="mt-4 w-full md:w-auto px-6 py-2 bg-green-600 text-white font-semibold rounded-lg shadow hover:bg-green-700 transition duration-300">
+                    <span id="copyText">Copiar Resumo</span>
+                </button>
+            </div>
+
+            <!-- Área de Mensagem de Erro (para campos obrigatórios) -->
+            <div id="errorWarning" class="hidden mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg" role="alert">
+                <p class="font-bold">Atenção:</p>
+                <p>Por favor, preencha o Nome da Congregação e as Informações de Contato antes de gerar o resumo.</p>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            const grandTotalDisplay = document.getElementById('grandTotalDisplay');
+            const submitButton = document.getElementById('submitButton');
+            const copyButton = document.getElementById('copyButton');
+            const copyText = document.getElementById('copyText');
+            const summaryArea = document.getElementById('summaryArea');
+            const summaryOutput = document.getElementById('summaryOutput');
+            const congregationNameInput = document.getElementById('congregationName');
+            const contactInfoInput = document.getElementById('contactInfo');
+            const errorWarning = document.getElementById('errorWarning');
+
+            // Função para calcular e exibir o total
+            const calculateTotal = () => {
+                let total = 0;
+                quantityInputs.forEach(input => {
+                    // Garante que o valor é um número não negativo
+                    const value = parseInt(input.value) || 0;
+                    total += Math.max(0, value);
+                    // Atualiza o valor do input para garantir que não seja negativo
+                    input.value = Math.max(0, value);
+                });
+                grandTotalDisplay.textContent = total;
+            };
+
+            // Adiciona listener para recalcular o total ao mudar o valor
+            quantityInputs.forEach(input => {
+                input.addEventListener('input', calculateTotal);
+                input.addEventListener('change', calculateTotal); // Para o caso de usar setas ou sair do campo
+            });
+
+            // Inicializa o total
+            calculateTotal();
+
+            // Lógica para gerar o resumo do pedido
+            submitButton.addEventListener('click', () => {
+                const congregationName = congregationNameInput.value.trim();
+                const contactInfo = contactInfoInput.value.trim();
+                const total = parseInt(grandTotalDisplay.textContent);
+
+                // Validação
+                if (congregationName === "" || contactInfo === "") {
+                    errorWarning.classList.remove('hidden');
+                    summaryArea.classList.add('hidden');
+                    return;
+                }
+                
+                errorWarning.classList.add('hidden');
+                
+                // Estrutura do Resumo
+                let summary = 📝 RESUMO DE PEDIDO DE CAMISETAS - JUVENTUDE\n;
+                summary += '==================================================\n\n';
+                
+                summary += ► Congregação: ${congregationName}\n;
+                summary += ► Responsável: ${contactInfo}\n;
+                summary += ► Data do Pedido: ${new Date().toLocaleDateString('pt-BR')}\n\n;
+                
+                summary += 👕 DETALHES DO PEDIDO (QUANTIDADES POR TAMANHO):\n;
+                summary += '--------------------------------------------------\n';
+
+                const normalDetails = [];
+                const babylookDetails = [];
+                let hasOrder = false;
+                
+                // Mapeia os tamanhos para a Camiseta Normal
+                document.querySelectorAll('#normalShirts .quantity-input').forEach(input => {
+                    const size = input.id.replace('normal', '');
+                    const quantity = parseInt(input.value) || 0;
+                    if (quantity > 0) {
+                        normalDetails.push(${size}: ${quantity});
+                        hasOrder = true;
+                    }
+                });
+
+                // Mapeia os tamanhos para a Camiseta Babylook
+                document.querySelectorAll('#babylookShirts .quantity-input').forEach(input => {
+                    const size = input.id.replace('babylook', '');
+                    const quantity = parseInt(input.value) || 0;
+                    if (quantity > 0) {
+                        babylookDetails.push(${size}: ${quantity});
+                        hasOrder = true;
+                    }
+                });
+                
+                if (normalDetails.length > 0) {
+                    summary += `   - CAMISETA NORMAL (Unissex): ${normalDetails.join(' | ')}\n`;
+                } else {
+                    summary += `   - CAMISETA NORMAL (Unissex): 0\n`;
+                }
+
+                if (babylookDetails.length > 0) {
+                    summary += `   - CAMISETA BABYLOOK (Feminina): ${babylookDetails.join(' | ')}\n`;
+                } else {
+                    summary += `   - CAMISETA BABYLOOK (Feminina): 0\n`;
+                }
+                
+                if (!hasOrder) {
+                    summary += \n❗ ALERTA: Nenhuma camiseta foi pedida. O Total Geral é 0.\n;
+                }
+
+                summary += '\n==================================================\n';
+                summary += 📦 TOTAL GERAL DE CAMISETAS: ${total}\n;
+                summary += '==================================================';
+
+                // Exibe o resumo
+                summaryOutput.value = summary;
+                summaryArea.classList.remove('hidden');
+                
+                // Rola para a área do resumo
+                summaryArea.scrollIntoView({ behavior: 'smooth' });
+                
+                // Reseta o botão de cópia
+                copyText.textContent = 'Copiar Resumo';
+                copyButton.classList.remove('bg-green-800');
+                copyButton.classList.add('bg-green-600');
+            });
+
+            // Lógica para copiar o texto
+            copyButton.addEventListener('click', () => {
+                // Seleciona o conteúdo da textarea
+                summaryOutput.select();
+                summaryOutput.setSelectionRange(0, 99999); // Para mobile
+
+                try {
+                    // Executa o comando de cópia
+                    document.execCommand('copy');
+                    copyText.textContent = 'Copiado!';
+                    copyButton.classList.remove('bg-green-600');
+                    copyButton.classList.add('bg-green-800');
+                } catch (err) {
+                    copyText.textContent = 'Falha ao Copiar (tente manualmente)';
+                    console.error('Falha ao copiar:', err);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
